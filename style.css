@@ -1,69 +1,99 @@
-/* Beginner-friendly, flat color scheme (Dark Teal accents) */
 :root {
-    --bs-primary: #00A8A8; /* Deep Teal */
-    --bs-secondary: #212529; /* Darker component background (simple) */
-    --bs-dark: #121212; /* Charcoal background (simple) */
+    --bs-primary: #00A8A8;
+    --bs-secondary: #1a1f2e;
+    --bs-dark: #0f1117;
     --bs-body-bg: var(--bs-dark);
-    --bs-body-color: #f8fafc; /* Light text */
+    --bs-body-color: #f0f4f8;
 }
 
-/* Apply simple background and text color to body */
 body {
     background-color: var(--bs-body-bg);
     color: var(--bs-body-color);
-    font-family: 'Inter', sans-serif;
+    font-family: 'DM Sans', sans-serif;
 }
 
-/* Custom component background colors */
 .navbar, .card, .bg-component, .modal-content, .form-control {
     background-color: var(--bs-secondary) !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
     color: var(--bs-body-color);
 }
 
-/* Remove advanced shadow/transition CSS */
 .navbar {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    /* Removed custom shadow */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Custom primary button styling - removed transform/transition */
 .btn-primary {
     background-color: var(--bs-primary);
     border-color: var(--bs-primary);
 }
 .btn-primary:hover {
-    background-color: #008080; 
+    background-color: #008080;
     border-color: #008080;
-    /* Removed transform/transition */
 }
 
-/* Helper class for custom primary text color */
 .text-primary-custom {
     color: var(--bs-primary) !important;
 }
 
-/* Skill Card Hover Effect - removed transform/box-shadow */
+/* Skill Cards */
+.skill-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease;
+}
 .skill-card:hover {
-    border: 1px solid var(--bs-primary); 
-    /* Simplified hover border */
+    border-color: var(--bs-primary);
 }
 
-/* Project Card Styling - removed transition/box-shadow/transform */
+.skill-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--bs-primary);
+    letter-spacing: 0.05em;
+    margin-bottom: 0;
+}
+
+/* Project Cards */
 .project-card {
-    border: 1px solid var(--bs-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
 }
 .project-card:hover {
     border-color: var(--bs-primary);
-    cursor: pointer;
+    transform: translateY(-3px);
 }
 
-
-
+/* Profile Picture */
 .profile-pic {
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  object-fit: contain; /* shows full photo */
-  background-color: #fff; /* fills background if empty space shows */
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--bs-secondary);
+}
+
+/* Form inputs */
+.form-control {
+    color: var(--bs-body-color) !important;
+}
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+.form-control:focus {
+    border-color: var(--bs-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(0, 168, 168, 0.15) !important;
+    background-color: var(--bs-secondary) !important;
+}
+
+/* Modal */
+.modal-content {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Nav link hover */
+.nav-link:hover {
+    color: var(--bs-primary) !important;
 }
